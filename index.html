@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stride Hub | Student Campus Portal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .theme-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 5%;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(120deg, #2563eb, #4f46e5);
+      color: #fff;
+      padding: 2.2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .welcome-banner h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .welcome-banner p {
+      color: #e0e7ff;
+    }
+
+    .quick-stats {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    .stat-pill span {
+      font-size: 0.8rem;
+      color: #e0e7ff;
+    }
+
+    /* Bento Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+    }
+
+    /* Search Input */
+    .search-box {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    /* Notice Board */
+    .notice-item {
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 0.8rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .notice-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .notice-item h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .notice-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Timetable */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* To-Do Tracker */
+    .todo-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .todo-form input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .todo-list {
+      list-style: none;
+    }
+
+    .todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .todo-list li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .todo-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Clubs */
+    .club-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .club-item:last-child {
+      border-bottom: none;
+    }
+
+    .club-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .join-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .join-btn.joined {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">S</span> STRIDE HUB
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div>
+        <h1>Welcome to Stride Student Hub</h1>
+        <p>Check campus announcements, manage assignments, and join student communities.</p>
+      </div>
+      <div class="quick-stats">
+        <div class="stat-pill">
+          <strong>88%</strong>
+          <span>Attendance</span>
+        </div>
+        <div class="stat-pill">
+          <strong>8.9</strong>
+          <span>Current CGPA</span>
+        </div>
+        <div class="stat-pill">
+          <strong>3</strong>
+          <span>Events This Week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Left Column -->
+      <div>
+        <!-- Searchable Notice Board -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Campus Notice Board</h2>
+            <input type="text" class="search-box" id="noticeSearch" placeholder="Search notices..." onkeyup="filterNotices()" />
+          </div>
+          <div id="noticesList">
+            <div class="notice-item">
+              <div class="notice-meta">EXAMINATIONS • DEC 2026</div>
+              <h3>Semester Exam Timetable Released</h3>
+              <p>Final exam schedules for all UG and PG departments are now available at the exam cell.</p>
+            </div>
+            <div class="notice-item">
+              <div class="notice-meta">PLACEMENTS • CAREER CELL</div>
+              <h3>Campus Recruitment Drive — TechCorp</h3>
+              <p>Final-year students with 7.0+ CGPA can register for the pre-placement talk by Friday.</p>
+            </div>
+            <div class="notice-item">
+              <div class="notice-meta">LIBRARY • GENERAL</div>
+              <h3>Extended Library Hours</h3>
+              <p>The Central Library will remain open until 11:00 PM during exam preparation weeks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Schedule -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Today's Class Schedule</h2>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Subject</th>
+                <th>Room</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09:00 AM</td>
+                <td>Data Structures & Algorithms</td>
+                <td>Block A - 204</td>
+              </tr>
+              <tr>
+                <td>11:00 AM</td>
+                <td>Web Technologies Lab</td>
+                <td>CS Lab 2</td>
+              </tr>
+              <tr>
+                <td>02:00 PM</td>
+                <td>Engineering Mathematics</td>
+                <td>Block B - 108</td>
+              </tr>
+              <tr>
+                <td>03:30 PM</td>
+                <td>Design Thinking Workshop</td>
+                <td>Innovation Hall</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Assignment Tracker -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>My Tasks & Assignments</h2>
+          </div>
+          <form class="todo-form" onsubmit="addTask(event)">
+            <input type="text" id="taskInput" placeholder="Add an assignment or reminder..." required />
+            <button type="submit" class="btn-sm">Add</button>
+          </form>
+          <ul class="todo-list" id="todoList">
+            <li>
+              <span>Submit Web Dev HTML Project</span>
+              <div class="todo-actions">
+                <button onclick="toggleTask(this)">Done</button>
+                <button onclick="removeTask(this)" style="color:#ef4444;">✕</button>
+              </div>
+            </li>
+            <li>
+              <span>Prepare Slides for Seminar</span>
+              <div class="todo-actions">
+                <button onclick="toggleTask(this)">Done</button>
+                <button onclick="removeTask(this)" style="color:#ef4444;">✕</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Campus Clubs -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Stride Student Clubs</h2>
+          </div>
+          <div class="club-item">
+            <div>
+              <strong>Stride Coders Club</strong>
+              <p>Weekly hackathons & DSA practice</p>
+            </div>
+            <button class="join-btn" onclick="toggleJoin(this)">Join</button>
+          </div>
+          <div class="club-item">
+            <div>
+              <strong>Robotics & IoT Society</strong>
+              <p>Build drones, bots, and smart hardware</p>
+            </div>
+            <button class="join-btn" onclick="toggleJoin(this)">Join</button>
+          </div>
+          <div class="club-item">
+            <div>
+              <strong>Shutterbug Photography</strong>
+              <p>Campus media & visual storytelling</p>
+            </div>
+            <button class="join-btn" onclick="toggleJoin(this)">Join</button>
+          </div>
+          <div class="club-item">
+            <div>
+              <strong>Entrepreneurship Cell</strong>
+              <p>Pitch nights & founder meetups</p>
+            </div>
+            <button class="join-btn" onclick="toggleJoin(this)">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Stride College Student Portal • Built for Campus Productivity
+  </footer>
+
+  <script>
+    // Dark / Light Mode Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const btn = document.getElementById('themeToggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // Search Notices
+    function filterNotices() {
+      const query = document.getElementById('noticeSearch').value.toLowerCase();
+      document.querySelectorAll('.notice-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    // Assignment To-Do List
+    function addTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('taskInput');
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${input.value}</span>
+        <div class="todo-actions">
+          <button onclick="toggleTask(this)">Done</button>
+          <button onclick="removeTask(this)" style="color:#ef4444;">✕</button>
+        </div>
+      `;
+      document.getElementById('todoList').appendChild(li);
+      input.value = '';
+    }
+
+    function toggleTask(btn) {
+      btn.closest('li').classList.toggle('done');
+    }
+
+    function removeTask(btn) {
+      btn.closest('li').remove();
+    }
+
+    // Club Join Toggle
+    function toggleJoin(btn) {
+      btn.classList.toggle('joined');
+      btn.textContent = btn.classList.contains('joined') ? 'Joined ✓' : 'Join';
+    }
+  </script>
+</body>
+</html>
